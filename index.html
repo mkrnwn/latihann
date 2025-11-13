@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo List Sederhana</title>
+    
+    <link rel="stylesheet" href="css/style.css"> 
+</head>
+<body>
+    
+    <div id="curtain">
+        <div id="curtain-logo"><img src="img/cool.png" alt="hehe" height="100"></div>
+    </div>
+
+    <div class="todo-container" id="kontener_todo">
+        <h1>Todo List</h1>
+
+        <div class="input-area">
+            <input placeholder="masukan nama tugas" id="input_nama" type="text">
+            <input type="date" id="input_tanggal">
+            <button id="addButton">+</button>
+        </div>
+
+        <div class="controls-area">
+            <select id="filterDropdown">
+                <option value="all">Semua Tugas</option>
+                <option value="pending">Belum Selesai</option>
+                <option value="completed">Sudah Selesai</option>
+            </select>
+            <button id="deleteAllButton">DELETE ALL</button>
+        </div>
+        
+        <table class="task-table">
+            <thead>
+                <tr>
+                    <th>TASK</th>
+                    <th>DUE DATE</th>
+                    <th>STATUS</th>
+                    <th>ACTIONS</th>
+                </tr>
+            </thead>
+            <tbody id="taskListBody"> 
+                </tbody>
+        </table>
+        
+        <p id="noTaskFoundMessage">No task found</p>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

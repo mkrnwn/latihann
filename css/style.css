@@ -1,0 +1,203 @@
+/* 1. RESET DAN PUSAT HALAMAN */
+* {
+    box-sizing: border-box; 
+    margin: 0;
+    padding: 0;
+    font-family: sans-serif;
+}
+
+body {
+    background-color: #1a1a2e; 
+    color: #ffffff;
+    display: flex;
+    justify-content: center; 
+    align-items: center; 
+    min-height: 100vh; 
+}
+
+/* 2. CONTAINER APLIKASI DAN ANIMASI FADE-IN */
+#kontener_todo {
+    background-color: #2c2c54; 
+    padding: 30px;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 600px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+
+    /* Animasi: State Awal (Tersembunyi) */
+    opacity: 0; 
+    transform: translateY(20px); 
+    /* DURASI FADE-IN CEPAT: 0.3s */
+    transition: opacity 0.3s ease-out, transform 0.3s ease-out; 
+}
+
+/* Class Pemicu Animasi */
+.show {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+}
+
+#kontener_todo h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #8c7ae6; 
+}
+
+/* 3. GAYA TIRAI DAN LOGO */
+#curtain {
+    position: fixed; 
+    top: 0;
+    left: 0;
+    width: 100vw; 
+    height: 100vh; 
+    background-color: #1a1a2e; 
+    z-index: 9999; 
+    
+    /* Pusatkan Teks Loading */
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    
+    /* DURASI TURUN SANGAT CEPAT: 0.4s */
+    animation: initialCurtainDown 0.4s ease-out forwards; 
+    animation-play-state: running; 
+}
+
+#curtain-logo {
+    color: #8c7ae6; 
+    font-size: 3em;
+    font-weight: bold;
+    opacity: 0; 
+    transition: opacity 0.5s ease-in; 
+    
+    /* Animasi Pantulan CEPAT: 0.5s */
+    animation: logoBounce 0.5s ease-in-out infinite; 
+    animation-play-state: paused; 
+}
+
+/* KEYFRAMES TIRAI TURUN DAN BERHENTI */
+@keyframes initialCurtainDown {
+    0% { transform: translateY(-100vh); } 
+    80% { transform: translateY(0); } /* Berhenti di 80% dari durasi */
+    100% { transform: translateY(0); }
+}
+
+/* KEYFRAMES TIRAI NAIK */
+@keyframes finalCurtainUp {
+    0% { transform: translateY(0); } 
+    100% { transform: translateY(-100vh); } 
+}
+
+/* KEYFRAMES UNTUK EFEK PANTULAN LOGO */
+@keyframes logoBounce {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+
+/* 4. GAYA INPUT, DROPDOWN, DAN TABEL */
+.input-area {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    align-items: center;
+}
+#input_nama, #input_tanggal {
+    flex-grow: 1; 
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    background-color: #3b3b64; 
+    color: #ffffff;
+    outline: none;
+}
+#addButton {
+    background-color: #4cd137; 
+    color: #1a1a2e;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-size: 18px;
+}
+.controls-area {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    align-items: center;
+}
+#filterDropdown {
+    padding: 10px 15px;
+    border: 1px solid #8c7ae6; 
+    border-radius: 5px;
+    background-color: #3b3b64; 
+    color: #ffffff;
+    cursor: pointer;
+    appearance: none; 
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 14px;
+    padding-right: 35px; 
+    outline: none;
+}
+#deleteAllButton {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    background-color: #ff6b6b; 
+    color: #ffffff;
+}
+.task-table {
+    width: 100%;
+    border-collapse: collapse; 
+    text-align: left;
+}
+.task-table th {
+    background-color: #2c2c54; 
+    color: #aaa;
+    padding: 10px 5px;
+    border-bottom: 1px solid #48487e;
+    font-size: 0.9em;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+.task-table td {
+    padding: 10px 5px;
+    border-bottom: 1px solid #3b3b64; 
+    vertical-align: middle;
+}
+.task-done td {
+    text-decoration: line-through;
+    opacity: 0.6;
+    background-color: #2a2a47; 
+}
+.action-buttons button {
+    margin-left: 5px;
+    padding: 5px 8px;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 0.8em;
+}
+.action-buttons .delete-btn {
+    background-color: #ff6b6b; 
+    color: white;
+}
+.action-buttons .complete-btn {
+    background-color: #1abc9c; 
+    color: white;
+}
+#noTaskFoundMessage {
+    text-align: center;
+    padding: 20px;
+    font-style: italic;
+    color: #aaa;
+}
