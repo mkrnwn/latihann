@@ -7,7 +7,7 @@
 }
 
 body {
-    background-color: #1a1a2e; 
+    background-color: #454572; 
     color: #ffffff;
     display: flex;
     justify-content: center; 
@@ -17,7 +17,7 @@ body {
 
 /* 2. CONTAINER APLIKASI DAN ANIMASI FADE-IN */
 #kontener_todo {
-    background-color: #2c2c54; 
+    background-color: #595966; 
     padding: 30px;
     border-radius: 10px;
     width: 90%;
